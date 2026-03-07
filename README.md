@@ -1,123 +1,101 @@
-# 🧬 DNA Methylation Differential Analysis: DCIS vs Adjacent-Normal
+# DNA Methylation Analysis: DCIS vs Adjacent-Normal Breast Tissue
 
-[![GitHub](https://img.shields.io/badge/GitHub-Abishag24-blue?logo=github)](https://github.com/Abishag24)
-[![Platform](https://img.shields.io/badge/Platform-Illumina%20450K-orange)](https://www.illumina.com/)
-[![Language](https://img.shields.io/badge/Language-R-276DC3?logo=r)](https://www.r-project.org/)
-[![Dataset](https://img.shields.io/badge/Dataset-GSE66313-red)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66313)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+Analysis of DNA methylation differences between Ductal Carcinoma In Situ (DCIS) and adjacent-normal breast tissue using Illumina HumanMethylation450K array data.
 
-> **Comprehensive genome-wide DNA methylation analysis comparing Ductal Carcinoma In Situ (DCIS) with adjacent-normal breast tissue using Illumina HumanMethylation450K BeadChip**
+**Dataset:** [GSE66313](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66313) (55 samples: 40 DCIS, 15 normal)
 
 ---
 
-## 📊 Dataset Overview
+## Overview
 
-| Parameter | Details |
-|-----------|---------|
-| **GEO Accession** | [GSE66313](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66313) |
-| **Platform** | Illumina HumanMethylation450K BeadChip |
-| **Total Samples** | 55 (40 DCIS, 15 Adjacent-Normal) |
-| **Tissue Type** | Breast tissue (female patients) |
-| **Total Probes** | 485,512 CpG sites |
-| **Analysis Date** | March 2025 |
+This repository contains my complete analysis pipeline for identifying differentially methylated CpG sites and regions in DCIS compared to adjacent-normal breast tissue. The analysis follows standard workflows from the Bioconductor minfi package and incorporates best-practice quality control steps.
 
----
+## Results Summary
 
-## 🎯 Key Findings
+**Probes analyzed:** 351,166 (after quality filtering)  
+**Significant DMPs:** 45,715 probes (FDR < 0.05, |logFC| > 0.2)  
+- Hypermethylated in DCIS: 23,525  
+- Hypomethylated in DCIS: 22,190  
 
-### 📈 Differential Methylation Results
+**DMRs identified:** 7,705 regions
 
-- **351,166 high-quality probes** analyzed (72.3% of array retained after QC)
-- **45,715 significantly differentially methylated probes** (FDR < 0.05, |logFC| > 0.2)
-  - 23,525 hypermethylated in DCIS (51.4%)
-  - 22,190 hypomethylated in DCIS (48.6%)
-- **7,705 differentially methylated regions (DMRs)** identified
+**Top differentially methylated genes:**
+- SFRP2 (chr4) - hypermethylated
+- RASSF1 (chr3) - hypermethylated  
+- ESR1 (chr6) - hypomethylated
+- CCND1 (chr11) - hypomethylated
 
-### 🧬 Top Differentially Methylated Genes
+## Key Visualizations
 
-| Gene | Location | Direction | Significance | Function |
-|------|----------|-----------|--------------|----------|
-| **SFRP2** | chr4:154709441-154711675 | Hypermethylated | FDR < 1e-60 | Wnt signaling inhibitor |
-| **RASSF1** | chr3:50377755-50379334 | Hypermethylated | FDR < 1e-57 | Tumor suppressor |
-| **ESR1** | chr6:152128024-152130332 | Hypomethylated | FDR < 1e-56 | Estrogen receptor alpha |
-| **CCND1** | chr11:69468337-69469820 | Hypomethylated | FDR < 1e-47 | Cell cycle regulator |
-| **EDNRB** | chr13:78492306-78494462 | Hypomethylated | FDR < 1e-42 | Endothelin receptor B |
+### Quality Control
+![QC Boxplots](figures/QC_DetectionP_Boxplots.png)
 
-### 🔬 Gene Ontology Enrichment
+*All 55 samples passed quality control (mean detection p-value < 0.05)*
 
-Top enriched biological processes (FDR < 0.05):
-- Cell periphery / Plasma membrane
-- Anatomical structure development  
-- Cell junction
-- Tissue development
-- Nervous system development
-- System development
-- Multicellular organism development
+### Differential Methylation
+![Volcano Plot](figures/EnhancedVolcano_DMPs.png)
 
----
+*Volcano plot showing 45,715 significant DMPs*
 
-## 🎨 Visualizations
+### Sample Clustering
+![MDS Plot](figures/MDS_Plots.png)
 
-<table>
-  <tr>
-    <td align="center"><b>Quality Control</b><br/><img src="figures/QC_DetectionP_Boxplots.png" width="400"/></td>
-    <td align="center"><b>Sample Clustering (MDS)</b><br/><img src="figures/MDS_Plots.png" width="400"/></td>
-  </tr>
-  <tr>
-    <td align="center"><b>Volcano Plot</b><br/><img src="figures/EnhancedVolcano_DMPs.png" width="400"/></td>
-    <td align="center"><b>Top DMPs</b><br/><img src="figures/Top4_CpG_Plots.png" width="400"/></td>
-  </tr>
-</table>
+*MDS plot showing separation between DCIS and normal samples*
 
-<details>
-<summary><b>📸 View All Figures</b></summary>
+## Methods
 
-- [Raw vs Normalized Density Plots](figures/Raw_vs_Normalized.png)
-- [Beta and M-value Distributions](figures/BetaMvalue_Distributions.png)
-- [QC Detection P-value Boxplots](figures/QC_DetectionP_Boxplots.png)
-- [MDS Plots](figures/MDS_Plots.png)
-- [Top 4 CpG Methylation Plots](figures/Top4_CpG_Plots.png)
-- [Basic Volcano Plot](figures/VolcanoPlot_ggplot2.png)
-- [Enhanced Volcano Plot](figures/EnhancedVolcano_DMPs.png)
-- [GO Enrichment Bias Correction](figures/GO_BiasCorrectionPlot.png)
+### Quality Control
+- Detection p-value threshold < 0.05 for sample QC
+- All 55 samples passed QC
 
-</details>
+### Normalization  
+- Quantile normalization using `preprocessQuantile()`
 
----
+### Probe Filtering
+Starting probes: 485,512
 
-## 🔬 Analysis Pipeline
-```mermaid
-graph TD
-    A[Raw IDAT Files<br/>110 files] --> B[Quality Control<br/>Detection P-values]
-    B --> C[55 Samples PASS<br/>Mean detP < 0.05]
-    C --> D[Quantile Normalization<br/>preprocessQuantile]
-    D --> E[Probe Filtering]
-    E --> F[Failed Probes<br/>-81,246]
-    E --> G[Sex Chromosomes<br/>-9,798]
-    E --> H[Cross-Reactive<br/>-31,044]
-    E --> I[Polymorphic CpGs<br/>-12,258]
-    F --> J[351,166 Clean Probes]
-    G --> J
-    H --> J
-    I --> J
-    J --> K[Differential Analysis<br/>limma + eBayes]
-    K --> L[45,715 Significant DMPs]
-    L --> M[DMR Identification<br/>DMRcate]
-    M --> N[7,705 DMRs]
-    N --> O[GO Enrichment<br/>missMethyl]
+Removed:
+- 81,246 probes with failed detection (p > 0.01)
+- 9,798 sex chromosome probes (chrX, chrY)
+- 31,044 cross-reactive probes ([Chen et al. 2013](https://doi.org/10.4161/epi.23470))
+- 12,258 polymorphic CpG probes (SNPs with MAF > 1%)
+
+Final: 351,166 probes (72.3% retained)
+
+### Statistical Analysis
+- Linear modeling with empirical Bayes (limma package)
+- Significance: FDR < 0.05, |logFC| > 0.2
+
+### DMR Analysis
+- Method: DMRcate (λ=1000, C=2)
+- Identified 7,705 regions
+
+### GO Enrichment
+- Method: gometh (missMethyl package)
+- Corrects for probe-count bias per gene
+
+## Repository Contents
+```
+├── scripts/
+│   └── methylation_analysis_DCIS.R    # Complete analysis pipeline
+├── figures/
+│   ├── QC_DetectionP_Boxplots.png     # Quality control
+│   ├── MDS_Plots.png                   # Sample clustering
+│   ├── EnhancedVolcano_DMPs.png       # Differential methylation
+│   └── ...                             # Additional plots
+├── results/
+│   ├── DMPs_DCIS_vs_Normal.csv.gz              # All DMP results (compressed)
+│   ├── DMPs_DCIS_vs_Normal_annotated.csv.gz    # Annotated results (compressed)
+│   ├── DMRs_DCIS_vs_Normal.csv                 # DMR results
+│   └── GO_enrichment_DCIS_vs_Normal.csv        # GO enrichment
+└── data/
+    └── README.md                       # Data download instructions
 ```
 
----
+## How to Run
 
-## 🚀 Quick Start
-
-### Prerequisites
-
-**R version:** ≥ 4.0.0
-
-**Required R packages:**
+### Install Required Packages
 ```r
-# Install Bioconductor packages
 if (!require("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 
@@ -131,258 +109,68 @@ BiocManager::install(c(
   "maxprobes"
 ))
 
-# Install CRAN packages
-install.packages(c(
-  "ggplot2",
-  "EnhancedVolcano",
-  "RColorBrewer"
-))
+install.packages(c("ggplot2", "EnhancedVolcano"))
 ```
 
 ### Download Data
 ```r
-# Option 1: Download from GEO using R
 library(GEOquery)
 getGEOSuppFiles("GSE66313", baseDir = "./data")
-
-# Option 2: Manual download
-# Visit: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66313
-# Download all supplementary files
 ```
 
 ### Run Analysis
 ```r
-# Clone this repository
-git clone https://github.com/Abishag24/DNA-Methylation-Differential-Analysis.git
-cd DNA-Methylation-Differential-Analysis
-
-# Update paths in the R script to match your directory
-# Then run the complete analysis
 source("scripts/methylation_analysis_DCIS.R")
 ```
 
-**Expected runtime:** ~15-30 minutes (depending on system)
+Runtime: ~20-30 minutes
 
----
+## Working with Compressed Files
 
-## 📁 Repository Structure
-```
-DNA-Methylation-Differential-Analysis/
-│
-├── README.md                          # This file
-├── LICENSE                            # MIT License
-├── .gitignore                         # Git ignore rules
-│
-├── scripts/
-│   └── methylation_analysis_DCIS.R   # Complete analysis pipeline
-│
-├── data/
-│   └── README.md                      # Data download instructions
-│
-├── figures/
-│   ├── QC_DetectionP_Boxplots.png    # Quality control plots
-│   ├── Raw_vs_Normalized.png         # Normalization assessment
-│   ├── BetaMvalue_Distributions.png  # Beta/M-value distributions
-│   ├── MDS_Plots.png                 # Sample clustering
-│   ├── Top4_CpG_Plots.png           # Top DMPs visualization
-│   ├── VolcanoPlot_ggplot2.png      # Basic volcano plot
-│   ├── EnhancedVolcano_DMPs.png     # Enhanced volcano plot
-│   └── GO_BiasCorrectionPlot.png    # GO enrichment QC
-│
-└── results/
-    ├── DMPs_DCIS_vs_Normal.csv.gz              # All probe results (compressed)
-    ├── DMPs_DCIS_vs_Normal_annotated.csv.gz    # Annotated results (compressed)
-    ├── DMRs_DCIS_vs_Normal.csv                 # DMR results
-    ├── GO_enrichment_DCIS_vs_Normal.csv        # GO enrichment results
-    └── sessionInfo.txt                          # R session information
-```
-
----
-
-## 📦 Working with Compressed Files
-
-Large result files are gzip-compressed to meet GitHub size limits.
-
-### Read in R (Recommended - No Decompression Needed)
+Large result files are gzip-compressed. Read them directly in R:
 ```r
-# Read compressed CSV files directly
+# No need to decompress first
 dmps <- read.csv(gzfile("results/DMPs_DCIS_vs_Normal.csv.gz"))
 dmps_annot <- read.csv(gzfile("results/DMPs_DCIS_vs_Normal_annotated.csv.gz"))
-
-# Use normally
-head(dmps)
-summary(dmps$adj.P.Val)
 ```
 
-### Decompress in Terminal (Alternative)
+Or decompress in terminal:
 ```bash
-gunzip results/DMPs_DCIS_vs_Normal.csv.gz
-gunzip results/DMPs_DCIS_vs_Normal_annotated.csv.gz
+gunzip results/*.csv.gz
 ```
 
-### File Sizes
+## Software Used
 
-| File | Compressed | Decompressed | Probes |
-|------|------------|--------------|--------|
-| DMPs_DCIS_vs_Normal.csv | 33 MB | 95 MB | 351,166 |
-| DMPs_DCIS_vs_Normal_annotated.csv | 35 MB | 99 MB | 351,166 |
-| DMRs_DCIS_vs_Normal.csv | 2 MB | - | 7,705 |
+- R version 4.x
+- minfi 1.54.1
+- limma 3.58.1
+- DMRcate 3.0.0
+- missMethyl 1.36.0
 
----
+Full session info: `results/sessionInfo.txt`
 
-## 🔬 Methods Summary
+## References
 
-### Quality Control
-- Detection p-value threshold: < 0.05 (sample-level)
-- Probe detection threshold: p < 0.01 (probe must pass in all samples)
-- All 55 samples passed QC
+**Methods:**
+- minfi: Aryee et al. (2014) Bioinformatics 30(10):1363-1369
+- limma: Ritchie et al. (2015) Nucleic Acids Research 43(7):e47
+- DMRcate: Peters et al. (2015) Epigenetics & Chromatin 8:6
+- missMethyl: Phipson et al. (2016) Bioinformatics 32(2):286-288
+- Cross-reactive probes: Chen et al. (2013) Epigenetics 8(2):203-209
 
-### Normalization
-- Method: Quantile normalization (`preprocessQuantile`)
-- Applied to both Type I and Type II probes
+**Dataset:** GSE66313 from NCBI GEO
 
-### Probe Filtering
-1. **Failed probes:** Removed 81,246 probes with detection p > 0.01 in any sample
-2. **Sex chromosomes:** Removed 9,798 probes on chrX and chrY
-3. **Cross-reactive probes:** Removed 31,044 probes ([Chen et al. 2013](https://doi.org/10.4161/epi.23470))
-4. **Polymorphic CpGs:** Removed 12,258 probes with SNPs at CpG site (MAF > 1%)
+## Notes
 
-### Statistical Analysis
-- **Method:** Linear modeling with empirical Bayes moderation (limma package)
-- **Comparison:** DCIS vs Adjacent-Normal (paired by patient where possible)
-- **Significance cutoffs:** FDR < 0.05, |logFC| > 0.2
+- Raw IDAT files not included (download from GEO)
+- Large CSV files are compressed with gzip
+- Analysis follows standard Bioconductor workflows
 
-### DMR Identification
-- **Method:** DMRcate
-- **Parameters:** λ = 1000, C = 2
-- **Minimum probes per DMR:** 2
+## License
 
-### Gene Ontology
-- **Method:** gometh (missMethyl package)
-- **Correction:** Probe-number bias correction
-- **Database:** Gene Ontology Biological Processes
+MIT License - See LICENSE file
 
----
+## Author
 
-## 📊 Results Files
-
-### DMPs_DCIS_vs_Normal.csv.gz
-Complete differential methylation results for all 351,166 probes.
-
-**Columns:**
-- `logFC` - Log fold change (M-value difference)
-- `AveExpr` - Average M-value across samples
-- `t` - Moderated t-statistic
-- `P.Value` - Raw p-value
-- `adj.P.Val` - FDR-adjusted p-value
-- `B` - Log-odds of differential methylation
-
-### DMPs_DCIS_vs_Normal_annotated.csv.gz
-DMP results with genomic annotations.
-
-**Additional columns:**
-- `chr`, `pos` - Genomic coordinates
-- `UCSC_RefGene_Name` - Associated gene(s)
-- `UCSC_RefGene_Group` - Gene region (TSS200, 5'UTR, Body, etc.)
-- `Relation_to_Island` - CpG island context
-
-### DMRs_DCIS_vs_Normal.csv
-Differentially methylated regions.
-
-**Columns:**
-- `seqnames`, `start`, `end` - Genomic coordinates
-- `no.cpgs` - Number of CpGs in region
-- `min_smoothed_fdr` - Minimum FDR across region
-- `Stouffer`, `Fisher`, `HMFDR` - Regional significance metrics
-- `meandiff` - Mean methylation difference
-- `overlapping.genes` - Genes overlapping region
-
-### GO_enrichment_DCIS_vs_Normal.csv
-Top 50 enriched Gene Ontology terms.
-
-**Columns:**
-- `ONTOLOGY` - BP (Biological Process), MF (Molecular Function), CC (Cellular Component)
-- `TERM` - GO term description
-- `N` - Number of genes in universe
-- `DE` - Number of differentially methylated genes
-- `P.DE` - P-value for enrichment
-- `FDR` - FDR-adjusted p-value
-
----
-
-## 📚 Citations
-
-### Methods
-
-If you use this pipeline, please cite the following tools:
-
-- **minfi:** Aryee MJ, et al. (2014) Minfi: a flexible and comprehensive Bioconductor package for the analysis of Infinium DNA methylation microarrays. *Bioinformatics*, 30(10):1363-1369. [DOI: 10.1093/bioinformatics/btu049](https://doi.org/10.1093/bioinformatics/btu049)
-
-- **limma:** Ritchie ME, et al. (2015) limma powers differential expression analyses for RNA-sequencing and microarray studies. *Nucleic Acids Research*, 43(7):e47. [DOI: 10.1093/nar/gkv007](https://doi.org/10.1093/nar/gkv007)
-
-- **DMRcate:** Peters TJ, et al. (2015) De novo identification of differentially methylated regions in the human genome. *Epigenetics & Chromatin*, 8:6. [DOI: 10.1186/1756-8935-8-6](https://doi.org/10.1186/1756-8935-8-6)
-
-- **missMethyl:** Phipson B, et al. (2016) missMethyl: an R package for analyzing data from Illumina's HumanMethylation450 platform. *Bioinformatics*, 32(2):286-288. [DOI: 10.1093/bioinformatics/btv560](https://doi.org/10.1093/bioinformatics/btv560)
-
-- **Cross-reactive probes:** Chen YA, et al. (2013) Discovery of cross-reactive probes and polymorphic CpGs in the Illumina Infinium HumanMethylation450 microarray. *Epigenetics*, 8(2):203-209. [DOI: 10.4161/epi.23470](https://doi.org/10.4161/epi.23470)
-
-### Dataset
-
-Original publication for GSE66313: *[To be added when available]*
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
-## 👤 Author
-
-**Abishag Jacquline**
-
-- GitHub: [@Abishag24](https://github.com/Abishag24)
-- Email: abishagjacquline.john@yahoo.com
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-Feel free to check the [issues page](https://github.com/Abishag24/DNA-Methylation-Differential-Analysis/issues) if you want to contribute.
-
----
-
-## ⭐ Show Your Support
-
-Give a ⭐️ if this project helped you!
-
----
-
-## 📝 Notes
-
-- IDAT files are not included due to GitHub size limits. Download from [GEO GSE66313](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66313)
-- Large CSV files are gzip-compressed
-- All analysis was performed in R version 4.x
-- Complete session info available in `results/sessionInfo.txt`
-
----
-
-## 🔗 Related Resources
-
-- [Illumina 450K Array Documentation](https://www.illumina.com/products/by-type/microarray-kits/infinium-methylation-epic.html)
-- [minfi User's Guide](https://bioconductor.org/packages/release/bioc/vignettes/minfi/inst/doc/minfi.html)
-- [DMRcate Tutorial](https://bioconductor.org/packages/release/bioc/vignettes/DMRcate/inst/doc/DMRcate.html)
-- [GEO Database](https://www.ncbi.nlm.nih.gov/geo/)
-
----
-
-<p align="center">
-  <i>This analysis was conducted as part of advanced bioinformatics training in DNA methylation analysis</i>
-</p>
-
-<p align="center">
-  Made with ❤️ and R
-</p>
+Abishag Jacquline  
+Email: abishagjacquline.john@yahoo.com
