@@ -14,6 +14,21 @@ Differential methylation at the probe level (DMPs) is tested using limma on M-va
 The analysis identifies a set of CpGs that are significantly hypermethylated and hypomethylated in DCIS relative to normal tissue (adj.P.Val < 0.05, |logFC| > 0.2). Hypermethylation at promoter-associated CpGs is particularly notable, as this typically corresponds to transcriptional silencing of the underlying gene.
 Full results are in the results/ folder. The annotated DMP table includes chromosome, position, CpG island relation, and gene region context. GO enrichment results show the top biological processes enriched among the significant CpGs.
 
+## 🎨 Key Visualizations
+
+### Quality Control
+![QC Boxplots](figures/QC_DetectionP_Boxplots.png)
+
+### Differential Methylation
+![Volcano Plot](figures/EnhancedVolcano_DMPs.png)
+
+### Sample Clustering
+![MDS Plot](figures/MDS_Plots.png)
+
+### Top Differentially Methylated CpGs
+![Top CpGs](figures/Top4_CpG_Plots.png)
+```
+
 **How to reproduce this**
 You'll need R (≥ 4.0) and the following packages:
 BiocManager::install(c(
