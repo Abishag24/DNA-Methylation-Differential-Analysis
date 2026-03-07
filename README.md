@@ -44,3 +44,11 @@ Session info is saved in sessionInfo.txt for reproducibility.
 
 Background
 Built as part of a genomics data science portfolio project. The goal was to work through a complete methylation array workflow end-to-end — from raw IDATs to annotated DMPs and pathway analysis — using standard Bioconductor tools in a reproducible way.
+
+[![GitHub](https://img.shields.io/badge/GitHub-Abishag24-blue?logo=github)](https://github.com/Abishag24)
+[![Platform](https://img.shields.io/badge/Platform-Illumina%20450K-orange)](https://www.illumina.com/)
+[![Language](https://img.shields.io/badge/Language-R-276DC3?logo=r)](https://www.r-project.org/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Dataset](https://img.shields.io/badge/Dataset-GSE66313-red)](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66313)
+
+> Comprehensive 450K methylation array analysis comparing DCIS with adjacent-normal breast tissue
