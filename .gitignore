@@ -1,0 +1,27 @@
+# R files
+.Rhistory
+.RData
+.Rproj.user
+*.Rproj
+
+# IDAT files 
+*.idat
+*_Grn.idat
+*_Red.idat
+
+# Other large data files
+*.bpm
+*.xlsx
+
+# Compressed files
+*.gz
+
+# OS files
+.DS_store
+Thumbs.db
+*~
+
+# SSH keys
+*.pem
+id_rsa*
+id_ed25519*

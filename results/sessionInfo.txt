@@ -1,0 +1,149 @@
+R version 4.5.1 (2025-06-13 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26200)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=English_Canada.utf8  LC_CTYPE=English_Canada.utf8   
+[3] LC_MONETARY=English_Canada.utf8 LC_NUMERIC=C                   
+[5] LC_TIME=English_Canada.utf8    
+
+time zone: America/Toronto
+tzcode source: internal
+
+attached base packages:
+[1] parallel  stats4    stats     graphics  grDevices utils    
+[7] datasets  methods   base     
+
+other attached packages:
+ [1] DMRcatedata_2.26.0                                 
+ [2] ExperimentHub_2.16.1                               
+ [3] AnnotationHub_3.16.1                               
+ [4] BiocFileCache_2.16.2                               
+ [5] dbplyr_2.5.2                                       
+ [6] maxprobes_0.0.2                                    
+ [7] EnhancedVolcano_1.26.0                             
+ [8] ggrepel_0.9.6                                      
+ [9] ggplot2_4.0.2                                      
+[10] GEOquery_2.76.0                                    
+[11] stringr_1.6.0                                      
+[12] DMRcate_3.4.1                                      
+[13] missMethyl_1.42.0                                  
+[14] IlluminaHumanMethylationEPICv2anno.20a1.hg38_1.0.0 
+[15] IlluminaHumanMethylationEPICanno.ilm10b4.hg19_0.6.0
+[16] RColorBrewer_1.1-3                                 
+[17] IlluminaHumanMethylation450kmanifest_0.4.0         
+[18] IlluminaHumanMethylation450kanno.ilmn12.hg19_0.6.1 
+[19] minfi_1.54.1                                       
+[20] bumphunter_1.50.0                                  
+[21] locfit_1.5-9.12                                    
+[22] iterators_1.0.14                                   
+[23] foreach_1.5.2                                      
+[24] Biostrings_2.76.0                                  
+[25] XVector_0.48.0                                     
+[26] SummarizedExperiment_1.38.1                        
+[27] Biobase_2.68.0                                     
+[28] MatrixGenerics_1.20.0                              
+[29] matrixStats_1.5.0                                  
+[30] GenomicRanges_1.60.0                               
+[31] GenomeInfoDb_1.44.3                                
+[32] IRanges_2.42.0                                     
+[33] S4Vectors_0.46.0                                   
+[34] BiocGenerics_0.54.1                                
+[35] generics_0.1.4                                     
+[36] limma_3.64.3                                       
+[37] knitr_1.51                                         
+
+loaded via a namespace (and not attached):
+  [1] ProtGenerics_1.40.0       fs_1.6.6                 
+  [3] bitops_1.0-9              enrichplot_1.28.4        
+  [5] httr_1.4.8                tools_4.5.1              
+  [7] doRNG_1.8.6.3             backports_1.5.0          
+  [9] R6_2.6.1                  HDF5Array_1.36.0         
+ [11] lazyeval_0.2.2            Gviz_1.52.0              
+ [13] permute_0.9-10            rhdf5filters_1.20.0      
+ [15] withr_3.0.2               prettyunits_1.2.0        
+ [17] gridExtra_2.3             base64_2.0.2             
+ [19] preprocessCore_1.70.0     textshaping_1.0.4        
+ [21] cli_3.6.5                 labeling_0.4.3           
+ [23] S7_0.2.1                  readr_2.1.6              
+ [25] genefilter_1.90.0         askpass_1.2.1            
+ [27] systemfonts_1.3.1         Rsamtools_2.24.0         
+ [29] yulab.utils_0.2.4         gson_0.1.0               
+ [31] foreign_0.8-90            siggenes_1.82.0          
+ [33] illuminaio_0.50.0         DOSE_4.2.0               
+ [35] R.utils_2.13.0            rentrez_1.2.4            
+ [37] dichromat_2.0-0.1         scrime_1.3.7             
+ [39] BSgenome_1.76.0           readxl_1.4.5             
+ [41] rstudioapi_0.18.0         RSQLite_2.4.4            
+ [43] gridGraphics_0.5-1        BiocIO_1.18.0            
+ [45] gtools_3.9.5              dplyr_1.1.4              
+ [47] GO.db_3.21.0              interp_1.1-6             
+ [49] Matrix_1.7-3              abind_1.4-8              
+ [51] R.methodsS3_1.8.2         lifecycle_1.0.5          
+ [53] edgeR_4.6.3               yaml_2.3.10              
+ [55] rhdf5_2.52.1              qvalue_2.40.0            
+ [57] SparseArray_1.8.1         grid_4.5.1               
+ [59] blob_1.3.0                crayon_1.5.3             
+ [61] ggtangle_0.1.1            lattice_0.22-7           
+ [63] beachmat_2.24.0           cowplot_1.2.0            
+ [65] GenomicFeatures_1.60.0    annotate_1.86.1          
+ [67] KEGGREST_1.48.1           pillar_1.11.1            
+ [69] beanplot_1.3.1            fgsea_1.34.2             
+ [71] rjson_0.2.23              codetools_0.2-20         
+ [73] fastmatch_1.1-6           glue_1.8.0               
+ [75] ggfun_0.2.0               data.table_1.17.8        
+ [77] vctrs_0.6.5               png_0.1-8                
+ [79] treeio_1.32.0             cellranger_1.1.0         
+ [81] gtable_0.3.6              cachem_1.1.0             
+ [83] xfun_0.54                 mime_0.13                
+ [85] S4Arrays_1.8.1            survival_3.8-3           
+ [87] statmod_1.5.1             nlme_3.1-168             
+ [89] ggtree_3.16.3             bit64_4.6.0-1            
+ [91] bsseq_1.44.1              progress_1.2.3           
+ [93] filelock_1.0.3            nor1mix_1.3-3            
+ [95] otel_0.2.0                rpart_4.1.24             
+ [97] colorspace_2.1-2          DBI_1.3.0                
+ [99] Hmisc_5.2-4               nnet_7.3-20              
+[101] DESeq2_1.48.1             tidyselect_1.2.1         
+[103] bit_4.6.0                 compiler_4.5.1           
+[105] curl_7.0.0                httr2_1.2.2              
+[107] htmlTable_2.4.3           BiasedUrn_2.0.12         
+[109] h5mread_1.0.1             xml2_1.4.1               
+[111] DelayedArray_0.34.1       rtracklayer_1.68.0       
+[113] checkmate_2.3.3           scales_1.4.0             
+[115] quadprog_1.5-8            rappdirs_0.3.3           
+[117] digest_0.6.37             rmarkdown_2.30           
+[119] jpeg_0.1-11               htmltools_0.5.9          
+[121] pkgconfig_2.0.3           base64enc_0.1-3          
+[123] sparseMatrixStats_1.20.0  ensembldb_2.32.0         
+[125] fastmap_1.2.0             rlang_1.1.6              
+[127] htmlwidgets_1.6.4         UCSC.utils_1.4.0         
+[129] DelayedMatrixStats_1.30.0 farver_2.1.2             
+[131] jsonlite_2.0.0            BiocParallel_1.42.1      
+[133] mclust_6.1.2              GOSemSim_2.34.0          
+[135] R.oo_1.27.1               VariantAnnotation_1.54.1 
+[137] RCurl_1.98-1.17           magrittr_2.0.4           
+[139] Formula_1.2-5             GenomeInfoDbData_1.2.14  
+[141] ggplotify_0.1.3           patchwork_1.3.2          
+[143] Rhdf5lib_1.30.0           Rcpp_1.1.0               
+[145] ape_5.8-1                 stringi_1.8.7            
+[147] MASS_7.3-65               plyr_1.8.9               
+[149] org.Hs.eg.db_3.21.0       deldir_2.0-4             
+[151] splines_4.5.1             multtest_2.64.0          
+[153] hms_1.1.4                 igraph_2.2.1             
+[155] rngtools_1.5.2            reshape2_1.4.5           
+[157] biomaRt_2.64.0            BiocVersion_3.21.1       
+[159] XML_3.99-0.20             evaluate_1.0.5           
+[161] latticeExtra_0.6-31       biovizBase_1.56.0        
+[163] BiocManager_1.30.27       tzdb_0.5.0               
+[165] tidyr_1.3.1               openssl_2.3.4            
+[167] purrr_1.2.0               reshape_0.8.10           
+[169] xtable_1.8-8              restfulr_0.0.16          
+[171] AnnotationFilter_1.32.0   tidytree_0.4.7           
+[173] ragg_1.5.0                tibble_3.3.0             
+[175] clusterProfiler_4.16.0    aplot_0.2.9              
+[177] memoise_2.0.1             AnnotationDbi_1.70.0     
+[179] GenomicAlignments_1.44.0  cluster_2.1.8.1          
